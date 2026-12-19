@@ -49,7 +49,9 @@ The form (name, email, organization, service of interest, message) has two modes
 
 ## Deploying (Vercel)
 
-The site is a static Astro build; Vercel detects it with no extra configuration. The public URL used for SEO tags comes from `SITE_URL` if set, otherwise from Vercel's production URL.
+The site is a static Astro build; Vercel detects it with no extra configuration.
+
+The Vercel project is connected to https://github.com/Seka-aston/dis-website. Every push to `main` deploys to production automatically; pushes to other branches and pull requests get their own preview URLs. There's no need to run `vercel` by hand. The public URL used for SEO tags comes from `SITE_URL` if set, otherwise from Vercel's production URL.
 
 ## Before launch
 
