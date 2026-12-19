@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import ContactForm from './ContactForm.astro';
+import { company } from '../data/site';
+---
+
+<section id="contact" class="px-4 pb-6 sm:px-6">
+  <div
+    class="container-content relative flex flex-col gap-10 overflow-hidden rounded-[28px] bg-teal-500 px-6 py-12 sm:rounded-panel sm:px-10 sm:py-16 lg:px-14 lg:py-[72px]"
+  >
+    <svg
+      viewBox="0 0 400 400"
+      class="pointer-events-none absolute -top-20 -right-[60px] size-[420px] opacity-18"
+      aria-hidden="true"
+    >
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#06203F" stroke-width="2" stroke-dasharray="70 24" />
+      <circle cx="200" cy="200" r="112" fill="none" stroke="#06203F" stroke-width="14" />
+      <polygon points="200,18 222,178 200,200 178,178" fill="#06203F" />
+      <polygon points="200,382 222,222 200,200 178,222" fill="#06203F" />
+      <polygon points="18,200 178,178 200,200 178,222" fill="#06203F" />
+      <polygon points="382,200 222,178 200,200 222,222" fill="#06203F" />
+    </svg>
+
+    <div class="relative flex flex-wrap items-center justify-between gap-10">
+      <div class="flex min-w-0 shrink grow basis-[520px] flex-col gap-4">
+        <h2 class="h2 leading-[1.04] text-navy-900 lg:text-[52px]">Ready to launch, grow or scale?</h2>
+        <p class="m-0 max-w-[560px] text-lg leading-[1.6] text-navy-900">
+          Visit us at {`${company.street}, ${company.city}, ${company.region} ${company.postalCode}`}, or reach out and
+          we’ll find the right service for you.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3.5">
+        <a href={`mailto:${company.email}`} class="btn min-h-14 bg-navy-800 px-[30px] py-[18px] text-base text-white hover:bg-navy-900">
+          Email us <Icon name="arrow" size={18} />
+        </a>
+        <a
+          href={company.mapsUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn min-h-14 bg-white px-[30px] py-[18px] text-base text-navy-800 hover:bg-page"
+        >
+          Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="relative" data-reveal>
+      <ContactForm />
+    </div>
+  </div>
+</section>

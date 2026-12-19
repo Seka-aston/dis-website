@@ -1,0 +1,36 @@
+---
+import { ways } from '../data/site';
+---
+
+<section id="how" class="px-4 sm:px-6">
+  <div
+    class="container-content flex flex-col gap-10 rounded-[28px] border border-border bg-surface px-6 py-12 sm:gap-12 sm:rounded-panel sm:px-10 sm:py-16 lg:px-14 lg:py-[72px]"
+  >
+    <div class="flex max-w-[820px] flex-col gap-4" data-reveal>
+      <p class="eyebrow">How we work</p>
+      <h2 class="h2 lg:text-[44px]">Four ways to work with us.</h2>
+    </div>
+    <ol class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4 p-0">
+      {
+        ways.map((w, i) => {
+          const last = i === ways.length - 1;
+          return (
+            <li
+              data-reveal
+              class:list={[
+                'card-hover flex flex-col gap-3 rounded-card-sm p-7',
+                last ? 'bg-navy-800 text-white' : 'bg-page',
+              ]}
+            >
+              <span class:list={['font-display text-[40px] leading-none font-bold', last ? 'text-teal-300' : 'text-teal-700']}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-2 mb-0 text-xl">{w.title}</h3>
+              <p class:list={['m-0 text-[15px] leading-[1.6]', last ? 'text-mist' : 'text-ink-muted']}>{w.text}</p>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>

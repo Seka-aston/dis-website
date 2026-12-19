@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { leaders } from '../data/site';
+import munyaneza from '../assets/images/headshot-munyaneza.jpg';
+import kabagambe from '../assets/images/headshot-kabagambe.jpg';
+
+const photos = {
+  munyaneza: { src: munyaneza, focus: '50% 15%' },
+  kabagambe: { src: kabagambe, focus: '50% 12%' },
+} as const;
+---
+
+<section id="leadership">
+  <div class="container-content flex flex-col gap-11 px-4 py-20 sm:px-6 lg:py-28">
+    <div class="flex max-w-[960px] flex-col gap-4 sm:px-2" data-reveal>
+      <p class="eyebrow">Leadership</p>
+      <h2 class="h2 lg:text-[46px]">The people behind the One Stop Center.</h2>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-4">
+      {
+        leaders.map((p) => {
+          const photo = photos[p.id as keyof typeof photos];
+          return (
+            <article data-reveal class="flex flex-col overflow-hidden rounded-card-lg border border-border bg-surface">
+              <Image
+                src={photo.src}
+                alt={`Headshot of ${p.name}`}
+                widths={[400, 640, 960, 1280]}
+                sizes="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
+                class="aspect-[4/5] w-full object-cover sm:aspect-[5/6]"
+                style={`object-position: ${photo.focus}`}
+              />
+              <div class="flex grow flex-col gap-5 p-6 sm:p-8">
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="m-0 text-[22px] sm:text-[26px]">
+                    {p.name}, <span class="font-medium text-ink-muted">{p.credentials}</span>
+                  </h3>
+                  <p class="m-0 text-base font-semibold text-teal-700">{p.role}</p>
+                </div>
+                <p class="m-0 text-[16px] leading-[1.65] text-ink-muted">{p.short}</p>
+                <div class="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-5">
+                  <button
+                    type="button"
+                    data-bio-open={p.id}
+                    aria-haspopup="dialog"
+                    class="btn cursor-pointer border-0 bg-navy-800 px-5 py-3 text-[15px] text-white hover:bg-navy-900"
+                  >
+                    Read full biography <Icon name="arrow" size={16} />
+                  </button>
+                  {p.linkedin && (
+                    <a
+                      href={p.linkedin}
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex size-11 items-center justify-center rounded-full border border-border text-navy-800 transition hover:border-teal-500 hover:text-teal-700"
+                    >
+                      <Icon name="linkedin" size={20} />
+                      <span class="sr-only">{p.name} on LinkedIn (opens in a new tab)</span>
+                    </a>
+                  )}
+                  <a
+                    href={`mailto:${p.email}`}
+                    class="inline-flex min-w-0 items-center gap-2 text-[15px] text-ink-muted underline hover:text-teal-700"
+                  >
+                    <Icon name="mail" size={18} />
+                    <span class="break-all">{p.email}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  {
+    leaders.map((p) => {
+      const photo = photos[p.id as keyof typeof photos];
+      return (
+        <dialog
+          id={`bio-${p.id}`}
+          aria-labelledby={`bio-${p.id}-title`}
+          class="bio-dialog m-auto max-h-[min(92vh,900px)] w-[min(820px,calc(100%-2rem))] overflow-hidden rounded-card-lg border-0 bg-surface p-0 text-navy-800 shadow-[0_30px_80px_rgba(6,32,63,0.35)]"
+        >
+          <div class="flex max-h-[inherit] flex-col">
+            <header class="flex items-center gap-5 border-b border-border bg-page px-6 py-5 sm:px-8">
+              <Image
+                src={photo.src}
+                alt=""
+                widths={[96, 192]}
+                sizes="72px"
+                class="size-[60px] shrink-0 rounded-full object-cover sm:size-[72px]"
+                style={`object-position: ${photo.focus}`}
+              />
+              <div class="flex min-w-0 grow flex-col gap-1">
+                <h2 id={`bio-${p.id}-title`} class="m-0 text-[20px] leading-tight sm:text-[24px]">
+                  {p.name}, {p.credentials}
+                </h2>
+                <p class="m-0 text-[15px] font-semibold text-teal-700">{p.role}</p>
+              </div>
+              <form method="dialog">
+                <button
+                  class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-navy-800 hover:border-teal-500 hover:text-teal-700"
+                  aria-label="Close biography"
+                >
+                  <Icon name="close" size={20} />
+                </button>
+              </form>
+            </header>
+
+            <div class="flex flex-col gap-8 overflow-y-auto px-6 py-7 sm:px-10 sm:py-9">
+              <p class="m-0 text-[15px] leading-[1.6] font-medium text-ink-subtle italic">{p.tagline}</p>
+              {p.full.map((s) => (
+                <section class="flex flex-col gap-3">
+                  <h3 class="eyebrow m-0 font-sans">{s.heading}</h3>
+                  {s.paragraphs?.map((t) => <p class="m-0 text-[16px] leading-[1.7] text-ink-muted">{t}</p>)}
+                  {s.list && (
+                    <ul class="m-0 flex list-none flex-col gap-2.5 p-0">
+                      {s.list.map((i) => (
+                        <li class="relative pl-5 text-[16px] leading-[1.65] text-ink-muted before:absolute before:top-[0.6em] before:left-0 before:size-2 before:rounded-full before:bg-teal-500">
+                          <strong class="font-semibold text-navy-800">{i.label}:</strong> {i.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+              <figure class="m-0 rounded-card-sm bg-navy-800 px-6 py-7 text-white sm:px-9">
+                <p class="eyebrow mb-3 font-sans text-teal-300">Leadership philosophy</p>
+                <blockquote class="m-0 font-display text-[18px] leading-[1.45] font-medium sm:text-[21px]">“{p.quote}”</blockquote>
+                <figcaption class="mt-4 text-[15px] text-mist-light">
+                  {p.name}, {p.credentials}
+                </figcaption>
+              </figure>
+              <div class="flex flex-wrap items-center gap-4">
+                {p.linkedin && (
+                  <a href={p.linkedin} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[15px] font-semibold text-navy-800 underline hover:text-teal-700">
+                    <Icon name="linkedin" size={18} /> LinkedIn profile<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+                <a href={`mailto:${p.email}`} class="inline-flex items-center gap-2 text-[15px] font-semibold text-navy-800 underline hover:text-teal-700">
+                  <Icon name="mail" size={18} /> {p.email}
+                </a>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      );
+    })
+  }
+</section>
+
+<style>
+  .bio-dialog::backdrop {
+    background: rgb(6 32 63 / 0.6);
+    backdrop-filter: blur(3px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bio-dialog[open] {
+      animation: bio-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+  @keyframes bio-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-bio-open]').forEach((btn) => {
+    const dialog = document.getElementById(`bio-${btn.dataset.bioOpen}`) as HTMLDialogElement | null;
+    if (!dialog) return;
+    btn.addEventListener('click', () => {
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      btn.focus();
+    });
+    // Close when clicking the dimmed backdrop.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>

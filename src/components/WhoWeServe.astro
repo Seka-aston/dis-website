@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/images/who-we-serve.jpg';
+import { audiences } from '../data/site';
+---
+
+<section id="who">
+  <div class="container-content flex flex-wrap items-stretch gap-10 px-4 py-20 sm:px-6 lg:gap-14 lg:py-28">
+    <div class="relative min-h-[440px] min-w-0 shrink grow basis-[460px] sm:min-h-[520px]" data-reveal>
+      <Image
+        src={photo}
+        alt="Small business owner in her clothing boutique"
+        widths={[480, 720, 1040]}
+        sizes="(min-width: 1280px) 560px, 100vw"
+        class="absolute inset-0 size-full rounded-card-lg object-cover"
+      />
+      <p
+        class="absolute inset-x-4 bottom-4 m-0 rounded-chip bg-navy-800/92 px-6 py-5 font-display text-[17px] leading-[1.4] font-medium text-white sm:inset-x-5 sm:bottom-5 sm:text-[19px]"
+      >
+        Affordable, practical and scalable support for the businesses shaping Maine’s economy.
+      </p>
+    </div>
+
+    <div class="flex min-w-0 shrink grow basis-[520px] flex-col justify-center gap-[22px]" data-reveal>
+      <p class="eyebrow">Who we serve</p>
+      <h2 class="h2 lg:text-[46px]">Built for Maine’s next generation of enterprise.</h2>
+      <p class="m-0 text-[17px] leading-[1.65] text-ink-muted">
+        Maine keeps growing in small business formation, immigrant entrepreneurship and technology-enabled startups. Many
+        of these businesses lack structured guidance in financial planning, staffing, operations and scaling. We close
+        that gap.
+      </p>
+      <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0">
+        {audiences.map((a) => <li class="pill border-border bg-surface">{a}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

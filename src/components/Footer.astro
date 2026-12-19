@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/dis-logo-mark.png';
+import { company, nav } from '../data/site';
+---
+
+<footer class="px-4 pb-6 sm:px-6">
+  <div class="container-content flex flex-col gap-11 rounded-[28px] bg-navy-900 p-8 text-mist sm:rounded-panel sm:p-14">
+    <div class="flex flex-wrap justify-between gap-10">
+      <div class="flex shrink grow basis-[320px] items-center gap-4">
+        <Image src={mark} alt="" width={56} height={56} densities={[1, 2]} class="size-14 rounded-tile bg-white object-contain p-1" />
+        <div class="flex flex-col gap-1">
+          <span class="font-display text-lg font-bold text-white">{company.name}</span>
+          <span class="text-sm">{company.shortName}</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-x-14 gap-y-8 text-[15px] leading-[1.8]">
+        <address class="flex flex-col not-italic">
+          <span class="mb-1.5 font-semibold text-white">Visit</span>
+          <span>{company.street}</span>
+          <span>{company.city}, {company.region} {company.postalCode}</span>
+        </address>
+        <nav aria-label="Footer" class="flex flex-col">
+          <span class="mb-1.5 font-semibold text-white">Explore</span>
+          {nav.map((l) => <a href={l.href} class="text-mist no-underline hover:text-teal-300">{l.label}</a>)}
+        </nav>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between gap-4 border-t border-navy-line pt-7 text-[13px]">
+      <span class="font-display font-semibold tracking-[0.22em] text-teal-300">{company.motto}</span>
+      <span>© {new Date().getFullYear()} {company.name}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# local env and Vercel link (secrets)
+.vercel
+.env*
+
+# OS / editor
+.DS_Store

@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/* Design tokens from HANDOFF.md §2. Tailwind v4 reads its theme from here (no tailwind.config.js). */
+@theme {
+  --color-navy-900: #06203f;
+  --color-navy-800: #0a2a5e;
+  --color-navy-600: #1c4a86;
+  --color-navy-500: #2d5b9a;
+  --color-navy-400: #3d5c8c;
+  --color-navy-line: #1f3d66;
+  --color-teal-700: #0b7b79;
+  --color-teal-500: #14a3a0;
+  --color-teal-300: #5fe0d7;
+  --color-teal-50: #e2f6f5;
+  --color-ink-muted: #4a5e7e;
+  --color-ink-subtle: #5d6f8c;
+  --color-mist: #c9d6ea;
+  --color-mist-light: #dde7f5;
+  --color-sky: #d6e6ee;
+  --color-page: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-border: #e1e8f0;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+
+  --radius-panel: 40px;
+  --radius-card-lg: 32px;
+  --radius-card: 28px;
+  --radius-card-sm: 24px;
+  --radius-chip: 20px;
+  --radius-tile: 16px;
+  --radius-tile-sm: 14px;
+
+  --container-content: 1280px;
+
+  /* Hamburger at ≤768px, full nav from 769px. */
+  --breakpoint-nav: 48.0625rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 104px; /* offset for the sticky header */
+    line-height: normal; /* the design relies on the browser default, not Tailwind's 1.5 */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-page font-sans text-navy-800 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal-500);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content;
+  }
+  .eyebrow {
+    @apply m-0 text-sm font-semibold tracking-[0.18em] uppercase text-teal-700;
+  }
+  .h2 {
+    @apply m-0 font-bold tracking-[-0.025em] leading-[1.08] text-[34px] sm:text-[40px];
+  }
+  .btn {
+    @apply inline-flex items-center gap-2.5 rounded-full font-semibold no-underline transition duration-200;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(10,42,94,0.10)];
+  }
+  .pill {
+    @apply rounded-full border px-5 py-3 text-[15px] font-semibold;
+  }
+}
+
+/* Fade-up on scroll. Only active when JS is running and motion is allowed, so content never stays hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

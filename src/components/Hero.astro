@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import mark from '../assets/brand/dis-logo-mark.png';
+import team from '../assets/images/hero-team.jpg';
+import training from '../assets/images/hero-training.jpg';
+import entrepreneur from '../assets/images/hero-entrepreneur.jpg';
+
+const small = '(min-width: 1024px) 270px, 45vw';
+---
+
+<section id="top" class="px-4 pt-2 sm:px-6">
+  <div
+    class="container-content flex flex-wrap items-center gap-10 overflow-hidden rounded-[28px] bg-navy-800 bg-[radial-gradient(rgba(95,224,215,0.16)_1.2px,transparent_1.2px)] bg-size-[26px_26px] px-6 py-12 text-white sm:rounded-panel sm:px-10 sm:py-16 lg:gap-14 lg:px-14 lg:py-[72px]"
+  >
+    <div class="flex min-w-0 shrink grow basis-[480px] flex-col gap-7">
+      <span
+        class="inline-flex items-center gap-2.5 self-start rounded-full border border-white/16 bg-white/8 py-2 pr-4 pl-2 text-sm font-medium text-mist-light"
+      >
+        <span class="shrink-0 rounded-full bg-teal-300 px-2.5 py-1 text-xs font-semibold text-navy-900">One Stop Center</span>
+        21 Saco Street, Westbrook, Maine
+      </span>
+      <h1 class="m-0 text-[42px] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[56px] lg:text-[68px]">
+        Ideas. People. Opportunities. <span class="block text-teal-300">A brighter tomorrow.</span>
+      </h1>
+      <p class="m-0 max-w-[540px] text-lg leading-[1.55] text-mist sm:text-xl">
+        One partner for startups, small businesses and growing organizations — from incubation and staffing to training,
+        finance and leadership.
+      </p>
+      <div class="flex flex-wrap gap-3.5">
+        <a href="#contact" class="btn min-h-[54px] bg-teal-300 px-7 py-4 text-base text-navy-900 hover:bg-white">
+          Book a consultation <Icon name="arrow" size={18} />
+        </a>
+        <a
+          href="#services"
+          class="btn min-h-[54px] border border-white/28 px-7 py-4 text-base text-white hover:border-white hover:bg-white/8"
+        >
+          Explore services
+        </a>
+      </div>
+    </div>
+
+    <div class="relative grid min-w-0 shrink grow basis-[460px] grid-cols-2 gap-3.5">
+      <Image
+        src={team}
+        alt="Colleagues working together around a table"
+        widths={[360, 560, 720]}
+        sizes={small}
+        loading="eager"
+        fetchpriority="high"
+        class="row-span-2 h-[300px] w-full rounded-[22px] object-cover sm:h-[440px] sm:rounded-card"
+      />
+      <Image
+        src={training}
+        alt="Participants listening at a training workshop"
+        widths={[360, 560]}
+        sizes={small}
+        loading="eager"
+        class="h-[143px] w-full rounded-[22px] object-cover sm:h-[213px] sm:rounded-card"
+      />
+      <Image
+        src={entrepreneur}
+        alt="Entrepreneur smiling while working on a laptop"
+        widths={[360, 560]}
+        sizes={small}
+        loading="eager"
+        class="h-[143px] w-full rounded-[22px] object-cover sm:h-[213px] sm:rounded-card"
+      />
+      <div
+        class="absolute bottom-5 left-3 flex items-center gap-3 rounded-chip bg-white py-3.5 pr-[18px] pl-3.5 text-navy-800 shadow-[0_18px_40px_rgba(4,20,46,0.35)] sm:bottom-7 lg:-left-6"
+      >
+        <Image src={mark} alt="" width={44} height={44} densities={[1, 2]} class="size-11 object-contain" loading="eager" />
+        <div class="flex flex-col">
+          <span class="font-display text-lg font-bold">10 focus areas</span>
+          <span class="text-[13px] text-ink-muted">under one roof</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

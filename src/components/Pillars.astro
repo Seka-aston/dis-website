@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { pillars } from '../data/site';
+---
+
+<section aria-label="What we do" class="px-4 pt-7 sm:px-6">
+  <ul class="container-content grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3.5 p-0">
+    {
+      pillars.map((p) => (
+        <li
+          data-reveal
+          class="flex items-center gap-3.5 rounded-card-sm border border-border bg-surface px-6 py-[22px] font-display text-[17px] font-semibold"
+        >
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-tile-sm bg-teal-50 text-teal-700">
+            <Icon name={p.icon} />
+          </span>
+          {p.title}
+        </li>
+      ))
+    }
+  </ul>
+</section>
