@@ -14,8 +14,8 @@ import { nav } from '../data/site';
     </a>
 
     <nav aria-label="Main" class="hidden items-center gap-[26px] text-[15px] font-medium nav:flex">
-      {nav.map((l) => <a href={l.href} class="text-navy-800 no-underline transition-colors hover:text-teal-700">{l.label}</a>)}
-      <a href="/#contact" class="btn min-h-12 bg-navy-800 px-[22px] py-3 text-white hover:bg-navy-600 gap-2">
+      {nav.map((l) => <a href={l.href} class="whitespace-nowrap text-navy-800 no-underline transition-colors hover:text-teal-700">{l.label}</a>)}
+      <a href="/#contact" class="btn min-h-12 gap-2 whitespace-nowrap bg-navy-800 px-[22px] py-3 text-white hover:bg-navy-600">
         Book a consultation <Icon name="arrow" size={18} />
       </a>
     </nav>
@@ -80,5 +80,5 @@ import { nav } from '../data/site';
   document.addEventListener('click', (e) => {
     if (!menu.hidden && !(e.target as HTMLElement).closest('header')) setOpen(false);
   });
-  matchMedia('(min-width: 48.0625rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+  matchMedia('(min-width: 70rem)').addEventListener('change', (e) => e.matches && setOpen(false));
 </script>

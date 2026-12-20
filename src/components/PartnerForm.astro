@@ -1,0 +1,209 @@
+---
+// "Partner with Us" form. Sent like the other forms:
+// with PUBLIC_PARTNER_ENDPOINT set (its own Formspree form), or else PUBLIC_FORM_ENDPOINT (the contact form's),
+// it posts there and the visitor lands on /partner/thank-you/;
+// without either, the visitor's email app opens with the details filled in, addressed to the company email.
+import Icon from './Icon.astro';
+import { company, services, partnershipTypes } from '../data/site';
+
+const endpoint =
+  (import.meta.env.PUBLIC_PARTNER_ENDPOINT as string | undefined) ||
+  (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ||
+  undefined;
+
+const field =
+  'w-full min-h-12 rounded-2xl border border-border bg-page px-4 py-3 text-base text-navy-800 placeholder:text-ink-subtle transition focus:border-teal-700 focus:bg-white focus:outline-none focus:ring-3 focus:ring-teal-500/30';
+const label = 'text-sm font-semibold text-navy-800';
+const selectBg = `appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A2A5E%22 stroke-width=%222%22 stroke-linecap=%22round%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-size-[20px] bg-position-[right_14px_center] bg-no-repeat pr-11`;
+const optional = '<span class="font-normal text-ink-muted">(optional)</span>';
+const chip =
+  'flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border border-border bg-page px-4 py-3 text-[15px] leading-[1.4] text-navy-800 transition has-checked:border-teal-700 has-checked:bg-teal-50 has-focus-visible:ring-3 has-focus-visible:ring-teal-500/30';
+
+const partnerKinds = [
+  'Business or company',
+  'Nonprofit or community organization',
+  'Government agency',
+  'School, college or training provider',
+  'Healthcare or social services provider',
+  'Funder, foundation or investor',
+  'Individual professional or mentor',
+  'Other',
+];
+---
+
+<form
+  id="partner-form"
+  method="POST"
+  action={endpoint ?? `mailto:${company.email}`}
+  data-endpoint={endpoint ?? ''}
+  data-email={company.email}
+  class="grid gap-5 sm:grid-cols-2"
+  novalidate
+>
+  <input type="hidden" name="form" value="Partnership inquiry" />
+  <input type="hidden" name="_subject" value="Partnership inquiry" />
+  <p class="hidden">
+    <label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="flex flex-col gap-2">
+    <label for="pf-name" class={label}>Your full name</label>
+    <input id="pf-name" name="name" type="text" autocomplete="name" required class={field} />
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="pf-role" class={label}>Your role or title <Fragment set:html={optional} /></label>
+    <input id="pf-role" name="role" type="text" autocomplete="organization-title" class={field} />
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="pf-email" class={label}>Email</label>
+    <input id="pf-email" name="email" type="email" autocomplete="email" required class={field} />
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="pf-phone" class={label}>Phone</label>
+    <input id="pf-phone" name="phone" type="tel" autocomplete="tel" required class={field} />
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="pf-org" class={label}>Organization <Fragment set:html={optional} /></label>
+    <input id="pf-org" name="organization" type="text" autocomplete="organization" class={field} />
+    <p class="m-0 text-[13px] text-ink-subtle">Leave blank if you’re partnering as an individual.</p>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="pf-website" class={label}>Website <Fragment set:html={optional} /></label>
+    <input id="pf-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="e.g. example.com" class={field} />
+  </div>
+  <div class="flex flex-col gap-2 sm:col-span-2">
+    <label for="pf-kind" class={label}>You are a…</label>
+    <select id="pf-kind" name="partner_type" required class={`${field} ${selectBg} sm:max-w-[calc(50%-10px)]`}>
+      <option value="">Choose…</option>
+      {partnerKinds.map((k) => <option value={k}>{k}</option>)}
+    </select>
+  </div>
+
+  <fieldset class="m-0 flex min-w-0 flex-col gap-3 border-0 p-0 sm:col-span-2" data-group="areas" data-label="Service areas">
+    <legend class={`${label} mb-1 p-0`}>Which of our 10 service areas interest you?</legend>
+    <p class="m-0 -mt-1 text-[13px] text-ink-subtle">Choose one or more.</p>
+    <div class="grid gap-2.5 sm:grid-cols-2">
+      {
+        services.map((s) => (
+          <label class={chip}>
+            <input type="checkbox" name="areas" value={s.title} class="mt-0.5 size-4 shrink-0 accent-teal-700" />
+            {s.title}
+          </label>
+        ))
+      }
+    </div>
+    <p data-group-error class="m-0 text-sm font-medium text-[#b42318]" hidden>Please choose at least one service area.</p>
+  </fieldset>
+
+  <fieldset class="m-0 flex min-w-0 flex-col gap-3 border-0 p-0 sm:col-span-2" data-group="ways" data-label="Ways to partner">
+    <legend class={`${label} mb-1 p-0`}>How would you like to partner?</legend>
+    <p class="m-0 -mt-1 text-[13px] text-ink-subtle">Choose one or more.</p>
+    <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        [...partnershipTypes.map((t) => t.title), 'Something else'].map((t) => (
+          <label class={chip}>
+            <input type="checkbox" name="ways" value={t} class="mt-0.5 size-4 shrink-0 accent-teal-700" />
+            {t}
+          </label>
+        ))
+      }
+    </div>
+    <p data-group-error class="m-0 text-sm font-medium text-[#b42318]" hidden>Please choose at least one way to partner.</p>
+  </fieldset>
+
+  <div class="flex flex-col gap-2 sm:col-span-2">
+    <label for="pf-message" class={label}>Tell us about your idea</label>
+    <textarea
+      id="pf-message"
+      name="message"
+      rows="5"
+      required
+      placeholder="What would you like to do together, and who would it help?"
+      class={`${field} resize-y`}></textarea>
+  </div>
+
+  <label class="flex cursor-pointer items-start gap-3 text-[15px] leading-[1.5] text-ink-muted sm:col-span-2">
+    <input type="checkbox" name="consent" value="Yes" required class="mt-1 size-4 shrink-0 accent-teal-700" />
+    I agree that D.I.S. may contact me about this partnership.
+  </label>
+
+  <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+    <button type="submit" class="btn min-h-14 cursor-pointer border-0 bg-navy-800 px-[30px] text-base text-white hover:bg-navy-600">
+      <span data-btn-label>Send partnership request</span> <Icon name="arrow" size={18} />
+    </button>
+    <p data-status role="status" aria-live="polite" class="m-0 text-[15px] text-ink-muted"></p>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('partner-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('[data-status]') as HTMLElement;
+    const btnLabel = form.querySelector('[data-btn-label]') as HTMLElement;
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const { endpoint, email } = form.dataset;
+    const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-group]')];
+
+    // "Choose one or more" groups: valid when at least one box is ticked.
+    const groupValid = (g: HTMLFieldSetElement) => {
+      const ok = !!g.querySelector('input:checked');
+      (g.querySelector('[data-group-error]') as HTMLElement).hidden = ok;
+      return ok;
+    };
+    groups.forEach((g) => g.addEventListener('change', () => groupValid(g)));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // spam bot
+
+      // Validate: the browser's own checks for normal fields, then the checkbox groups, stopping at the first problem.
+      const badGroup = groups.map((g) => (groupValid(g) ? null : g)).find(Boolean);
+      const badField = [...form.elements].find(
+        (el) => (el as HTMLInputElement).willValidate && !(el as HTMLInputElement).checkValidity(),
+      ) as HTMLInputElement | undefined;
+      const first = [badField, badGroup].filter(Boolean).sort((a, b) =>
+        a!.compareDocumentPosition(b!) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+      )[0];
+      if (first) {
+        if (first === badField) badField.reportValidity();
+        else (first.querySelector('input') as HTMLInputElement).focus();
+        return;
+      }
+
+      // One line per question: ticked boxes are joined, so each arrives as a single readable value.
+      const fields = new FormData();
+      for (const key of new Set(data.keys())) fields.set(key, data.getAll(key).map(String).join(', '));
+
+      if (!endpoint) {
+        const labels: Record<string, string> = { areas: 'Service areas', ways: 'Ways to partner', consent: 'Agreed to be contacted' };
+        form.querySelectorAll('label[for]').forEach((l) => {
+          const input = document.getElementById(l.getAttribute('for')!) as HTMLInputElement | null;
+          if (input?.name) labels[input.name] = l.textContent!.replace('(optional)', '').trim();
+        });
+        const skip = new Set(['form', '_subject', '_gotcha']);
+        const lines = [...fields.entries()]
+          .filter(([k, v]) => !skip.has(k) && String(v).trim())
+          .map(([k, v]) => `${labels[k] ?? k}: ${String(v).trim()}`);
+        const org = String(fields.get('organization') || fields.get('name'));
+        location.href = `mailto:${email}?subject=${encodeURIComponent(`Partnership inquiry: ${org}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        status.textContent = 'Your email app should open with your request ready to send. Press send to finish.';
+        return;
+      }
+
+      fields.set('_subject', `Partnership inquiry: ${fields.get('organization') || fields.get('name')}`);
+      button.disabled = true;
+      btnLabel.textContent = 'Sending…';
+      status.textContent = '';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: fields, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        location.href = '/partner/thank-you/';
+      } catch {
+        status.textContent = `Sorry, that didn’t go through. Please try again or email us at ${email}.`;
+        button.disabled = false;
+        btnLabel.textContent = 'Send partnership request';
+      }
+    });
+  }
+</script>

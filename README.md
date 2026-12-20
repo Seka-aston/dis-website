@@ -49,6 +49,12 @@ Astro resizes the photos and converts them to WebP on build. `npm run placeholde
 - **Form questions:** name, email and phone are always asked; add program-specific ones in `questions`. With `askGuardianIfMinor: true`, participants who pick "17 or younger" must give a parent or guardian's contact details.
 - **Where registrations go:** to the Formspree form in `PUBLIC_REGISTRATION_ENDPOINT` if set, otherwise to the contact form's (`PUBLIC_FORM_ENDPOINT`), otherwise the visitor's email app opens (see Contact form). After a successful send, visitors land on `/programs/registered/`.
 
+## Partner with Us
+
+- **Page:** `/partner/` (linked in the menu, the footer and the teal band on the home page). The "Ways to partner" cards come from `partnershipTypes` in `src/data/site.ts`; the form's service-area checkboxes come from `services`, so they stay in step with the Services section.
+- **Form:** `src/components/PartnerForm.astro`. Ticked boxes arrive as one comma-separated line per question.
+- **Where requests go:** to the Formspree form in `PUBLIC_PARTNER_ENDPOINT` if set, otherwise to `PUBLIC_FORM_ENDPOINT`, otherwise the visitor's email app opens. After a successful send, visitors land on `/partner/thank-you/`.
+
 ## Contact form
 
 The form (name, email, organization, service of interest, message) has two modes:

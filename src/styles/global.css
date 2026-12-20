@@ -34,8 +34,8 @@
 
   --container-content: 1280px;
 
-  /* Hamburger at ≤768px, full nav from 769px. */
-  --breakpoint-nav: 48.0625rem;
+  /* Hamburger below 1120px, full nav (6 links + button) from 1120px. */
+  --breakpoint-nav: 70rem;
 }
 
 @layer base {

@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section aria-labelledby="partner-cta" class="px-4 pb-20 sm:px-6 lg:pb-28">
+  <div
+    class="container-content flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-teal-500 px-6 py-10 sm:rounded-panel sm:px-14 sm:py-12"
+    data-reveal
+  >
+    <div class="flex max-w-[680px] flex-col gap-2">
+      <h2 id="partner-cta" class="m-0 text-[26px] leading-tight text-navy-900 sm:text-[32px]">Partner with Us</h2>
+      <p class="m-0 text-[17px] leading-[1.6] text-navy-900">
+        Businesses, nonprofits, schools, funders and professionals: work with us across any of our 10 service areas,
+        through referrals, programs, sponsorship, hiring or mentoring.
+      </p>
+    </div>
+    <a href="/partner/" class="btn min-h-14 bg-navy-800 px-[30px] py-[18px] text-base text-white hover:bg-navy-900">
+      Become a partner <Icon name="arrow" size={18} />
+    </a>
+  </div>
+</section>

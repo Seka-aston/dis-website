@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+---
+
+<Base title="Partnership request received — Dynamic Innovative Solutions LLC" noindex>
+  <main id="main" class="px-4 py-6 sm:px-6">
+    <div
+      class="container-content flex flex-col items-start gap-6 rounded-[28px] bg-navy-800 bg-[radial-gradient(rgba(95,224,215,0.16)_1.2px,transparent_1.2px)] bg-size-[26px_26px] px-6 py-16 text-white sm:rounded-panel sm:px-14 sm:py-24"
+    >
+      <p class="eyebrow text-teal-300">Request received</p>
+      <h1 class="m-0 text-[40px] leading-[1.04] font-bold tracking-[-0.03em] sm:text-[56px]">
+        Thank you for reaching out. <span class="block text-teal-300">We’ll be in touch soon.</span>
+      </h1>
+      <p class="m-0 max-w-[620px] text-lg leading-[1.6] text-mist">
+        We’ve received your partnership request. Our team will review it and contact you to talk through next steps.
+      </p>
+      <div class="flex flex-wrap gap-3.5">
+        <a href="/" class="btn min-h-[54px] bg-teal-300 px-7 py-4 text-base text-navy-900 hover:bg-white">
+          Back to the home page <Icon name="arrow" size={18} />
+        </a>
+        <a href="/programs/" class="btn min-h-[54px] border border-navy-400 px-7 py-4 text-base text-white hover:border-teal-300 hover:text-teal-300">
+          See our programs
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>

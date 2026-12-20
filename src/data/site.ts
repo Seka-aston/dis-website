@@ -36,6 +36,17 @@ export const nav = [
   { href: '/#how', label: 'How we work' },
   { href: '/#who', label: 'Who we serve' },
   { href: '/#about', label: 'About' },
+  { href: '/partner/', label: 'Partner with Us' },
+];
+
+/** Ways an organization or person can partner with D.I.S. Shown on /partner/ and offered as choices in its form. */
+export const partnershipTypes: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'people', title: 'Referrals', text: 'Send clients our way, or receive referrals from us, so people get the right help faster.' },
+  { icon: 'cap', title: 'Co-deliver programs', text: 'Run training, workshops or mentorship programs with us, or bring your expertise to ours.' },
+  { icon: 'medal', title: 'Sponsorship & funding', text: 'Fund scholarships, cohorts or community programs and see the impact first-hand.' },
+  { icon: 'briefcase', title: 'Hiring & placements', text: 'Recruit from our trained talent and offer internships, apprenticeships or jobs.' },
+  { icon: 'heart', title: 'Mentoring & volunteering', text: 'Share your experience with entrepreneurs, graduates and new professionals.' },
+  { icon: 'building', title: 'Services & facilities', text: 'Offer services, tools or space that our clients and programs can use.' },
 ];
 
 export const pillars: { icon: IconName; title: string }[] = [
