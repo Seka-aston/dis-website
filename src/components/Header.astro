@@ -9,13 +9,13 @@ import { nav } from '../data/site';
   <div
     class="container-content relative flex items-center justify-between gap-4 rounded-full border border-border bg-surface py-2 pr-2.5 pl-5 sm:pl-[22px]"
   >
-    <a href="#top" class="flex items-center" aria-label="Dynamic Innovative Solutions home">
+    <a href="/" class="flex items-center" aria-label="Dynamic Innovative Solutions home">
       <Image src={logo} alt="D.I.S Dynamic Innovative Solutions LLC" height={54} densities={[1, 2]} class="block h-11 w-auto nav:h-[54px]" loading="eager" />
     </a>
 
     <nav aria-label="Main" class="hidden items-center gap-[26px] text-[15px] font-medium nav:flex">
       {nav.map((l) => <a href={l.href} class="text-navy-800 no-underline transition-colors hover:text-teal-700">{l.label}</a>)}
-      <a href="#contact" class="btn min-h-12 bg-navy-800 px-[22px] py-3 text-white hover:bg-navy-600 gap-2">
+      <a href="/#contact" class="btn min-h-12 bg-navy-800 px-[22px] py-3 text-white hover:bg-navy-600 gap-2">
         Book a consultation <Icon name="arrow" size={18} />
       </a>
     </nav>
@@ -49,7 +49,7 @@ import { nav } from '../data/site';
           ))
         }
       </ul>
-      <a href="#contact" class="btn mt-2 min-h-14 w-full justify-center bg-navy-800 px-6 text-base text-white">
+      <a href="/#contact" class="btn mt-2 min-h-14 w-full justify-center bg-navy-800 px-6 text-base text-white">
         Book a consultation <Icon name="arrow" size={18} />
       </a>
     </nav>

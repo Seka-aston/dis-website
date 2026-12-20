@@ -1,0 +1,189 @@
+---
+// Program registration. Sent the same way as the contact form:
+// with PUBLIC_REGISTRATION_ENDPOINT set (its own Formspree form), or else PUBLIC_FORM_ENDPOINT (the contact
+// form's), it posts there and the visitor lands on /programs/registered/;
+// without it, the visitor's email app opens with the registration filled in, addressed to the company email.
+import Icon from './Icon.astro';
+import { company } from '../data/site';
+import type { Program } from '../data/programs';
+
+interface Props {
+  program: Program;
+}
+const { program: p } = Astro.props;
+const endpoint =
+  (import.meta.env.PUBLIC_REGISTRATION_ENDPOINT as string | undefined) ||
+  (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ||
+  undefined;
+
+const field =
+  'w-full min-h-12 rounded-2xl border border-border bg-page px-4 py-3 text-base text-navy-800 placeholder:text-ink-subtle transition focus:border-teal-700 focus:bg-white focus:outline-none focus:ring-3 focus:ring-teal-500/30';
+const label = 'text-sm font-semibold text-navy-800';
+const selectBg = `appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A2A5E%22 stroke-width=%222%22 stroke-linecap=%22round%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-size-[20px] bg-position-[right_14px_center] bg-no-repeat pr-11`;
+const optional = '<span class="font-normal text-ink-muted">(optional)</span>';
+---
+
+<form
+  id="registration-form"
+  method="POST"
+  action={endpoint ?? `mailto:${company.email}`}
+  data-endpoint={endpoint ?? ''}
+  data-email={company.email}
+  data-program={p.title}
+  data-slug={p.slug}
+  class="grid gap-5 sm:grid-cols-2"
+>
+  <input type="hidden" name="form" value="Program registration" />
+  <input type="hidden" name="program" value={p.title} />
+  <input type="hidden" name="_subject" value={`Registration: ${p.title}`} />
+  <p class="hidden">
+    <label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="flex flex-col gap-2">
+    <label for="rf-name" class={label}>Full name</label>
+    <input id="rf-name" name="name" type="text" autocomplete="name" required class={field} />
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="rf-email" class={label}>Email</label>
+    <input id="rf-email" name="email" type="email" autocomplete="email" required class={field} />
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="rf-phone" class={label}>Phone</label>
+    <input id="rf-phone" name="phone" type="tel" autocomplete="tel" required class={field} />
+  </div>
+
+  {
+    p.askGuardianIfMinor && (
+      <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+        <legend class={`${label} mb-2 p-0`}>Age</legend>
+        <div class="flex flex-wrap gap-2.5">
+          {['18 or older', '17 or younger'].map((v, i) => (
+            <label class="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl border border-border bg-page px-4 text-[15px] has-checked:border-teal-700 has-checked:bg-teal-50">
+              <input type="radio" name="age_group" value={v} required checked={i === 0} class="size-4 accent-teal-700" />
+              {v}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+
+  {
+    p.questions.map((q) => (
+      <div class:list={['flex flex-col gap-2', q.type === 'textarea' && 'sm:col-span-2']}>
+        <label for={`rf-${q.name}`} class={label}>
+          {q.label} {!q.required && <Fragment set:html={optional} />}
+        </label>
+        {q.type === 'select' ? (
+          <select id={`rf-${q.name}`} name={q.name} required={q.required} class={`${field} ${selectBg}`}>
+            <option value="">Choose…</option>
+            {q.options?.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        ) : q.type === 'textarea' ? (
+          <textarea id={`rf-${q.name}`} name={q.name} rows="4" required={q.required} class={`${field} resize-y`} />
+        ) : (
+          <input id={`rf-${q.name}`} name={q.name} type="text" required={q.required} class={field} />
+        )}
+        {q.hint && <p class="m-0 text-[13px] text-ink-subtle">{q.hint}</p>}
+      </div>
+    ))
+  }
+
+  {
+    p.askGuardianIfMinor && (
+      <fieldset id="rf-guardian" hidden class="m-0 grid gap-5 rounded-card-sm border border-border bg-page p-5 sm:col-span-2 sm:grid-cols-2 sm:p-6">
+        <legend class="sr-only">Parent or guardian</legend>
+        <p class="m-0 text-[15px] leading-[1.5] text-navy-800 sm:col-span-2">
+          <strong>Parent or guardian.</strong> Because you’re 17 or younger, we’ll keep a parent or guardian informed.
+        </p>
+        <div class="flex flex-col gap-2">
+          <label for="rf-guardian-name" class={label}>Their full name</label>
+          <input id="rf-guardian-name" name="guardian_name" type="text" data-guardian-required class={`${field} bg-surface`} />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="rf-guardian-phone" class={label}>Their phone</label>
+          <input id="rf-guardian-phone" name="guardian_phone" type="tel" data-guardian-required class={`${field} bg-surface`} />
+        </div>
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="rf-guardian-email" class={label}>Their email</label>
+          <input id="rf-guardian-email" name="guardian_email" type="email" data-guardian-required class={`${field} bg-surface`} />
+        </div>
+      </fieldset>
+    )
+  }
+
+  <label class="flex cursor-pointer items-start gap-3 text-[15px] leading-[1.5] text-ink-muted sm:col-span-2">
+    <input type="checkbox" name="consent" value="Yes" required class="mt-1 size-4 shrink-0 accent-teal-700" />
+    I agree that D.I.S. may contact me (and my parent or guardian, if I’m under 18) about this program.
+  </label>
+
+  <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+    <button type="submit" class="btn min-h-14 cursor-pointer border-0 bg-navy-800 px-[30px] text-base text-white hover:bg-navy-600">
+      <span data-btn-label>Register</span> <Icon name="arrow" size={18} />
+    </button>
+    <p data-status role="status" aria-live="polite" class="m-0 text-[15px] text-ink-muted"></p>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('registration-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('[data-status]') as HTMLElement;
+    const btnLabel = form.querySelector('[data-btn-label]') as HTMLElement;
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const guardian = form.querySelector<HTMLFieldSetElement>('#rf-guardian');
+    const { endpoint, email, program, slug } = form.dataset;
+
+    // Show (and require) the parent/guardian fields only for participants aged 17 or younger.
+    const syncGuardian = () => {
+      if (!guardian) return;
+      const minor = (form.querySelector('input[name=age_group]:checked') as HTMLInputElement | null)?.value === '17 or younger';
+      guardian.hidden = !minor;
+      guardian.disabled = !minor; // disabled fields are neither validated nor sent
+      guardian.querySelectorAll<HTMLInputElement>('[data-guardian-required]').forEach((i) => (i.required = minor));
+    };
+    form.querySelectorAll('input[name=age_group]').forEach((r) => r.addEventListener('change', syncGuardian));
+    syncGuardian();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // spam bot
+
+      if (!endpoint) {
+        const labels: Record<string, string> = {};
+        form.querySelectorAll('label[for]').forEach((l) => {
+          const input = document.getElementById(l.getAttribute('for')!) as HTMLInputElement | null;
+          if (input?.name) labels[input.name] = l.textContent!.replace('(optional)', '').trim();
+        });
+        labels.age_group = 'Age';
+        labels.consent = 'Agreed to be contacted';
+        labels.guardian_name = 'Parent/guardian name';
+        labels.guardian_phone = 'Parent/guardian phone';
+        labels.guardian_email = 'Parent/guardian email';
+        const skip = new Set(['form', 'program', '_subject', '_gotcha']);
+        const lines = [...data.entries()]
+          .filter(([k, v]) => !skip.has(k) && String(v).trim())
+          .map(([k, v]) => `${labels[k] ?? k}: ${String(v).trim()}`);
+        const body = `Program: ${program}\n\n${lines.join('\n')}`;
+        location.href = `mailto:${email}?subject=${encodeURIComponent(`Registration: ${program}`)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Your email app should open with your registration ready to send. Press send to finish.';
+        return;
+      }
+
+      button.disabled = true;
+      btnLabel.textContent = 'Sending…';
+      status.textContent = '';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        location.href = `/programs/registered/?program=${encodeURIComponent(slug ?? '')}`;
+      } catch {
+        status.textContent = `Sorry, that didn’t go through. Please try again or email us at ${email}.`;
+        button.disabled = false;
+        btnLabel.textContent = 'Register';
+      }
+    });
+  }
+</script>

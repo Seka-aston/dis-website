@@ -32,6 +32,7 @@ export const company = {
 
 export const nav = [
   { href: '/#services', label: 'Services' },
+  { href: '/programs/', label: 'Programs' },
   { href: '/#how', label: 'How we work' },
   { href: '/#who', label: 'Who we serve' },
   { href: '/#about', label: 'About' },
