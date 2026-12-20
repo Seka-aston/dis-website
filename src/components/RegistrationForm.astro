@@ -1,6 +1,7 @@
 ---
 // Program registration. Sent the same way as the contact form:
-// with PUBLIC_FORM_ENDPOINT set (e.g. Formspree) it posts there and the visitor lands on /programs/registered/;
+// with PUBLIC_REGISTRATION_ENDPOINT set (its own Formspree form), or else PUBLIC_FORM_ENDPOINT (the contact
+// form's), it posts there and the visitor lands on /programs/registered/;
 // without it, the visitor's email app opens with the registration filled in, addressed to the company email.
 import Icon from './Icon.astro';
 import { company } from '../data/site';
@@ -10,7 +11,10 @@ interface Props {
   program: Program;
 }
 const { program: p } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
+const endpoint =
+  (import.meta.env.PUBLIC_REGISTRATION_ENDPOINT as string | undefined) ||
+  (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ||
+  undefined;
 
 const field =
   'w-full min-h-12 rounded-2xl border border-border bg-page px-4 py-3 text-base text-navy-800 placeholder:text-ink-subtle transition focus:border-teal-700 focus:bg-white focus:outline-none focus:ring-3 focus:ring-teal-500/30';

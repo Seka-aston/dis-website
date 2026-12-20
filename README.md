@@ -47,7 +47,7 @@ Astro resizes the photos and converts them to WebP on build. `npm run placeholde
 - **Add a program:** copy an entry, give it a new `slug`, and fill in what you know. Facts left empty (`''`) show as "To be confirmed", so never guess a date or price.
 - **Status:** `open` (taking registrations), `upcoming` (announced, registration not open), `running` (in progress) or `closed` (moves to "Past programs" and off the home page).
 - **Form questions:** name, email and phone are always asked; add program-specific ones in `questions`. With `askGuardianIfMinor: true`, participants who pick "17 or younger" must give a parent or guardian's contact details.
-- **Where registrations go:** the same place as the contact form (see below). After a successful send through a form service, visitors land on `/programs/registered/`.
+- **Where registrations go:** to the Formspree form in `PUBLIC_REGISTRATION_ENDPOINT` if set, otherwise to the contact form's (`PUBLIC_FORM_ENDPOINT`), otherwise the visitor's email app opens (see Contact form). After a successful send, visitors land on `/programs/registered/`.
 
 ## Contact form
 
