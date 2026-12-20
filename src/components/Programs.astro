@@ -1,0 +1,33 @@
+---
+// Home page: active programs (up to 3) and a link to the full programs page.
+// The section hides itself when there are no active programs.
+import Icon from './Icon.astro';
+import ProgramCard from './ProgramCard.astro';
+import { activePrograms } from '../data/programs';
+
+const shown = activePrograms.slice(0, 3);
+---
+
+{
+  shown.length > 0 && (
+    <section id="programs" class="px-4 pb-20 sm:px-6 lg:pb-28">
+      <div class="container-content flex flex-col gap-8 sm:gap-10">
+        <div class="flex flex-wrap items-end justify-between gap-6 sm:px-2" data-reveal>
+          <div class="flex shrink grow basis-[560px] flex-col gap-4">
+            <p class="eyebrow">Programs</p>
+            <h2 class="h2 leading-[1.06] lg:text-[46px]">Join a program.</h2>
+            <p class="m-0 max-w-[560px] text-[17px] leading-[1.6] text-ink-muted">
+              Mentorship, training and growth programs, now open for registration.
+            </p>
+          </div>
+          <a href="/programs/" class="btn min-h-[52px] border border-navy-800 px-6 py-3 text-[15px] text-navy-800 hover:bg-navy-800 hover:text-white">
+            View all programs <Icon name="arrow" size={16} />
+          </a>
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))] gap-4">
+          {shown.map((p) => <ProgramCard program={p} />)}
+        </div>
+      </div>
+    </section>
+  )
+}

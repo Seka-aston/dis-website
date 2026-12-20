@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { statusLabel, tbc, type Program } from '../data/programs';
+
+interface Props {
+  program: Program;
+}
+const { program: p } = Astro.props;
+const href = `/programs/${p.slug}/`;
+
+const badge = {
+  open: 'bg-teal-50 text-teal-700',
+  upcoming: 'bg-mist-light text-navy-600',
+  running: 'bg-mist-light text-navy-600',
+  closed: 'bg-page text-ink-subtle',
+}[p.status];
+---
+
+<article data-reveal class="card-hover relative flex flex-col gap-4 rounded-card border border-border bg-surface p-6 sm:p-[30px]">
+  <div class="flex flex-wrap items-center gap-2.5">
+    <span class:list={['inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold', badge]}>
+      {p.status === 'open' && <span class="size-2 rounded-full bg-teal-500" aria-hidden="true" />}
+      {statusLabel[p.status]}
+    </span>
+    <span class="text-[13px] font-semibold tracking-[0.08em] text-ink-subtle uppercase">{p.category}</span>
+  </div>
+
+  <h3 class="m-0 text-[22px] leading-[1.25] sm:text-[24px]">
+    <a href={href} class="text-navy-800 no-underline after:absolute after:inset-0 after:rounded-card hover:text-teal-700">
+      {p.title}
+    </a>
+  </h3>
+  <p class="m-0 text-[15px] leading-[1.6] text-ink-muted">{p.tagline}</p>
+
+  <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-navy-800">
+    <li class="flex items-center gap-2.5"><Icon name="calendar" size={18} class="text-teal-700" /> Starts {tbc(p.facts.starts)}</li>
+    <li class="flex items-center gap-2.5"><Icon name="people" size={18} class="text-teal-700" /> {tbc(p.facts.audience)}</li>
+  </ul>
+
+  <span class="mt-auto inline-flex items-center gap-2 pt-2 text-[15px] font-semibold text-teal-700">
+    {p.status === 'open' ? 'View details & register' : 'View details'} <Icon name="arrow" size={16} />
+  </span>
+</article>

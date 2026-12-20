@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
+import { activePrograms, pastPrograms } from '../../data/programs';
+---
+
+<Base
+  title="Programs — Dynamic Innovative Solutions LLC"
+  description="Mentorship, training and growth programs from D.I.S. One Stop Center in Westbrook, Maine. See what’s open and register online."
+>
+  <Header />
+  <main id="main">
+    <section class="px-4 pt-4 sm:px-6">
+      <div
+        class="container-content flex flex-col gap-5 rounded-[28px] bg-navy-800 bg-[radial-gradient(rgba(95,224,215,0.16)_1.2px,transparent_1.2px)] bg-size-[26px_26px] px-6 py-14 text-white sm:rounded-panel sm:px-14 sm:py-20"
+      >
+        <p class="eyebrow text-teal-300">Programs</p>
+        <h1 class="m-0 max-w-[820px] text-[38px] leading-[1.04] font-bold tracking-[-0.03em] sm:text-[56px]">
+          Programs that help you take the next step.
+        </h1>
+        <p class="m-0 max-w-[620px] text-[17px] leading-[1.6] text-mist sm:text-lg">
+          Mentorship, training and growth programs for individuals, entrepreneurs and organizations in Maine. Pick a
+          program to see the details and register.
+        </p>
+      </div>
+    </section>
+
+    <section class="px-4 py-14 sm:px-6 lg:py-20" aria-labelledby="current">
+      <div class="container-content flex flex-col gap-8">
+        <h2 id="current" class="h2 sm:px-2">Current and upcoming</h2>
+        {
+          activePrograms.length > 0 ? (
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))] gap-4">
+              {activePrograms.map((p) => <ProgramCard program={p} />)}
+            </div>
+          ) : (
+            <p class="m-0 rounded-card border border-border bg-surface p-8 text-[17px] text-ink-muted">
+              There are no programs open right now. New programs are announced here, so check back soon or{' '}
+              <a href="/#contact" class="font-semibold text-teal-700">get in touch</a> to hear about the next one.
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      pastPrograms.length > 0 && (
+        <section class="px-4 pb-14 sm:px-6 lg:pb-20" aria-labelledby="past">
+          <div class="container-content flex flex-col gap-8">
+            <h2 id="past" class="h2 sm:px-2">Past programs</h2>
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))] gap-4">
+              {pastPrograms.map((p) => <ProgramCard program={p} />)}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="px-4 pb-6 sm:px-6">
+      <div class="container-content flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-teal-500 px-6 py-10 sm:rounded-panel sm:px-14 sm:py-14">
+        <div class="flex max-w-[620px] flex-col gap-2">
+          <h2 class="m-0 text-[26px] leading-tight text-navy-900 sm:text-[32px]">Looking for something else?</h2>
+          <p class="m-0 text-[17px] leading-[1.6] text-navy-900">
+            Tell us what you or your team need. We may have a program coming up, or we can build one with you.
+          </p>
+        </div>
+        <a href="/#contact" class="btn min-h-14 bg-navy-800 px-[30px] py-[18px] text-base text-white hover:bg-navy-900">
+          Get in touch <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
