@@ -44,7 +44,7 @@ Astro resizes the photos and converts them to WebP on build. `npm run placeholde
 
 `src/data/programs.ts` holds the programs. Each one gets a card on the home page (while it's active), a card on `/programs/`, and its own page at `/programs/<slug>/` with a registration form.
 
-- **Add a program:** copy an entry, give it a new `slug`, and fill in what you know. Facts left empty (`''`) show as "To be confirmed", so never guess a date or price.
+- **Add a program:** copy an entry, give it a new `slug`, and fill in what you know. Facts left empty (`''`) are not shown on the site, so leave them empty until they're provided and never guess a date or price.
 - **Status:** `open` (taking registrations), `upcoming` (announced, registration not open), `running` (in progress) or `closed` (moves to "Past programs" and off the home page).
 - **Form questions:** name, email and phone are always asked; add program-specific ones in `questions`. With `askGuardianIfMinor: true`, participants who pick "17 or younger" must give a parent or guardian's contact details.
 - **Where registrations go:** to the Formspree form in `PUBLIC_REGISTRATION_ENDPOINT` if set, otherwise to the contact form's (`PUBLIC_FORM_ENDPOINT`), otherwise the visitor's email app opens (see Contact form). After a successful send, visitors land on `/programs/registered/`.
