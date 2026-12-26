@@ -1,12 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { statusLabel, tbc, type Program } from '../data/programs';
+import { statusLabel, type Program } from '../data/programs';
 
 interface Props {
   program: Program;
 }
 const { program: p } = Astro.props;
 const href = `/programs/${p.slug}/`;
+
+// Only facts that have been provided; with no start date yet, show the schedule instead.
+const when = p.facts.starts.trim() ? `Starts ${p.facts.starts}` : p.facts.schedule.trim();
+const details = [
+  { icon: 'calendar' as const, text: when },
+  { icon: 'people' as const, text: p.facts.audience.trim() },
+].filter((d) => d.text);
 
 const badge = {
   open: 'bg-teal-50 text-teal-700',
@@ -32,10 +39,17 @@ const badge = {
   </h3>
   <p class="m-0 text-[15px] leading-[1.6] text-ink-muted">{p.tagline}</p>
 
-  <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-navy-800">
-    <li class="flex items-center gap-2.5"><Icon name="calendar" size={18} class="text-teal-700" /> Starts {tbc(p.facts.starts)}</li>
-    <li class="flex items-center gap-2.5"><Icon name="people" size={18} class="text-teal-700" /> {tbc(p.facts.audience)}</li>
-  </ul>
+  {
+    details.length > 0 && (
+      <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px] text-navy-800">
+        {details.map((d) => (
+          <li class="flex items-start gap-2.5">
+            <Icon name={d.icon} size={18} class="mt-0.5 shrink-0 text-teal-700" /> {d.text}
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   <span class="mt-auto inline-flex items-center gap-2 pt-2 text-[15px] font-semibold text-teal-700">
     {p.status === 'open' ? 'View details & register' : 'View details'} <Icon name="arrow" size={16} />

@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Icon from '../../components/Icon.astro';
 import RegistrationForm from '../../components/RegistrationForm.astro';
-import { programs, statusLabel, tbc, type Program } from '../../data/programs';
+import { programs, statusLabel, type Program } from '../../data/programs';
 import { company } from '../../data/site';
 import type { IconName } from '../../components/Icon.astro';
 
@@ -24,7 +24,7 @@ const facts: { icon: IconName; label: string; value: string }[] = [
   { icon: 'people', label: 'Spots', value: p.facts.spots },
   { icon: 'clock', label: 'Register by', value: p.facts.deadline },
   { icon: 'userCheck', label: 'Who it’s for', value: p.facts.audience },
-];
+].filter((f) => f.value.trim()); // facts not provided yet are left out
 
 const question = `mailto:${company.email}?subject=${encodeURIComponent(`Question about: ${p.title}`)}`;
 ---
@@ -75,6 +75,31 @@ const question = `mailto:${company.email}?subject=${encodeURIComponent(`Question
             {p.overview.map((t) => <p class="m-0 text-[17px] leading-[1.7] text-ink-muted">{t}</p>)}
           </section>
 
+          {
+            p.goal && (
+              <section class="flex flex-col gap-3 rounded-card-sm border-l-4 border-teal-500 bg-teal-50 px-6 py-5" aria-labelledby="goal">
+                <h2 id="goal" class="eyebrow m-0 font-sans text-teal-700">Our goal</h2>
+                <p class="m-0 font-display text-[19px] leading-[1.45] font-medium text-navy-800 sm:text-[21px]">{p.goal}</p>
+              </section>
+            )
+          }
+
+          {
+            p.why && p.why.length > 0 && (
+              <section class="flex flex-col gap-5" aria-labelledby="why">
+                <h2 id="why" class="h2 text-[28px] sm:text-[32px]">Why it matters</h2>
+                <div class="grid gap-3 sm:grid-cols-3">
+                  {p.why.map((w) => (
+                    <div class="flex flex-col gap-2 rounded-card-sm bg-surface p-5 ring-1 ring-border">
+                      <h3 class="m-0 text-lg">{w.title}</h3>
+                      <p class="m-0 text-[15px] leading-[1.6] text-ink-muted">{w.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
           <section class="flex flex-col gap-5" aria-labelledby="get">
             <h2 id="get" class="h2 text-[28px] sm:text-[32px]">What you’ll get</h2>
             <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
@@ -91,6 +116,22 @@ const question = `mailto:${company.email}?subject=${encodeURIComponent(`Question
             </ul>
           </section>
 
+          {
+            p.outcomes && p.outcomes.length > 0 && (
+              <section class="flex flex-col gap-5" aria-labelledby="outcomes">
+                <h2 id="outcomes" class="h2 text-[28px] sm:text-[32px]">What students gain</h2>
+                <ol class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+                  {p.outcomes.map((o, i) => (
+                    <li class="flex items-center gap-4 rounded-card-sm bg-surface p-4 ring-1 ring-border">
+                      <span class="font-display text-[15px] font-bold text-teal-700">{String(i + 1).padStart(2, '0')}</span>
+                      <span class="text-[16px] font-semibold text-navy-800">{o}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          }
+
           <section class="flex flex-col gap-4" aria-labelledby="who">
             <h2 id="who" class="h2 text-[28px] sm:text-[32px]">Who it’s for</h2>
             <ul class="m-0 flex list-none flex-col gap-2.5 p-0">
@@ -103,6 +144,29 @@ const question = `mailto:${company.email}?subject=${encodeURIComponent(`Question
               }
             </ul>
           </section>
+
+          {
+            p.timetable && p.timetable.length > 0 && (
+              <section class="flex flex-col gap-5" aria-labelledby="timetable">
+                <h2 id="timetable" class="h2 text-[28px] sm:text-[32px]">Weekly schedule</h2>
+                <table class="w-full border-separate border-spacing-y-2 text-left">
+                  <caption class="sr-only">Weekly schedule</caption>
+                  <thead class="sr-only">
+                    <tr><th scope="col">Day</th><th scope="col">Time</th></tr>
+                  </thead>
+                  <tbody>
+                    {p.timetable.map((r) => (
+                      <tr class="bg-surface">
+                        <th scope="row" class="rounded-l-card-sm border-y border-l border-border px-5 py-4 text-[15px] font-semibold tracking-[0.06em] text-navy-800 uppercase">{r.day}</th>
+                        <td class="rounded-r-card-sm border-y border-r border-border px-5 py-4 text-right text-[16px] text-ink-muted">{r.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {p.timetableTotal && <p class="m-0 rounded-card-sm bg-navy-800 px-5 py-4 text-[15px] font-semibold text-white">{p.timetableTotal}</p>}
+              </section>
+            )
+          }
 
           <section class="flex flex-col gap-5" aria-labelledby="how">
             <h2 id="how" class="h2 text-[28px] sm:text-[32px]">How it works</h2>
@@ -148,9 +212,7 @@ const question = `mailto:${company.email}?subject=${encodeURIComponent(`Question
                   <Icon name={f.icon} size={20} class="mt-0.5 text-teal-700" />
                   <div class="flex flex-col gap-0.5">
                     <dt class="text-[13px] font-semibold tracking-[0.06em] text-ink-subtle uppercase">{f.label}</dt>
-                    <dd class:list={['m-0 text-[16px]', f.value.trim() ? 'font-medium text-navy-800' : 'text-ink-subtle italic']}>
-                      {tbc(f.value)}
-                    </dd>
+                    <dd class="m-0 text-[16px] font-medium text-navy-800">{f.value}</dd>
                   </div>
                 </div>
               ))

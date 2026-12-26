@@ -2,7 +2,7 @@
 // and its own page at /programs/<slug>/ with a registration form.
 //
 // To add a program: copy an entry, give it a new `slug`, and fill in what you know.
-// Any fact left empty shows as "To be confirmed" on the site, so never guess a date or price.
+// Leave a fact empty ('') until it's provided: empty facts are simply not shown, so never guess a date or price.
 // To retire a program: set `status: 'closed'`. It leaves the home page and moves to "Past programs".
 
 export type ProgramStatus =
@@ -28,7 +28,7 @@ export type Program = {
   tagline: string;
   /** Short text people read before deciding to register. */
   overview: string[];
-  /** Key facts. Leave empty ('') when not decided yet: the site shows "To be confirmed". */
+  /** Key facts. Leave empty ('') until provided: empty facts are not shown on the site. */
   facts: {
     starts: string;
     duration: string;
@@ -39,8 +39,18 @@ export type Program = {
     deadline: string;
     audience: string;
   };
+  /** One sentence: what the program sets out to achieve. Optional. */
+  goal?: string;
+  /** Why the program exists, shown as short cards. Optional. */
+  why?: { title: string; text: string }[];
   whatYouGet: string[];
   whoFor: string[];
+  /** Weekly timetable, shown as a table. Optional. */
+  timetable?: { day: string; time: string }[];
+  /** Line under the timetable, e.g. the weekly total. Optional. */
+  timetableTotal?: string;
+  /** What participants can expect to gain. Optional. */
+  outcomes?: string[];
   howItWorks: { title: string; text: string }[];
   faq: { q: string; a: string }[];
   /** Extra questions on this program's registration form (name, email and phone are always asked). */
@@ -51,81 +61,122 @@ export type Program = {
 
 export const programs: Program[] = [
   {
-    slug: 'high-school-graduates-mentorship',
-    title: 'High School Graduates Mentorship Program',
-    category: 'Mentorship',
+    slug: 'champions-of-tomorrow',
+    title: 'Champions of Tomorrow',
+    category: 'After-school enrichment',
     status: 'open',
-    // DRAFT copy below: written from "mentorship for high school graduates, starting early January".
-    // Review with the program lead before launch.
+    // Source: "Champions of Tomorrow – Program Website information" PDF (Dec 2026).
+    // Start date, duration, cost, spots and deadline weren't in it: fill them in when provided.
     tagline:
-      'One-on-one guidance for recent high school graduates planning their next step, whether that’s college, career training or a first job.',
+      'An after-school program that helps high school students excel academically, build life skills and prepare for college, careers and adulthood.',
     overview: [
-      'Finishing high school opens a lot of doors, and choosing between them can be hard. This program pairs recent graduates with experienced professionals who help them set goals, explore options and build the skills to move forward with confidence.',
-      'Mentees meet regularly with their mentor, join group workshops on practical topics like career planning, applications and workplace skills, and leave with a clear plan for the year ahead.',
+      'High school is a pivotal stage. Students make important academic decisions while starting to think about their future education and careers. Schools provide essential classroom instruction, and structured support outside school hours can reinforce it.',
+      'Champions of Tomorrow offers that support in a safe, welcoming after-school setting in Westbrook. Students study together, work with mentors, explore college options and learn practical skills like managing money, with positive role models and supportive peers around them.',
+    ],
+    goal:
+      'To empower high school students to achieve academic excellence, develop essential life skills, and prepare for successful transitions into higher education, careers and adulthood.',
+    why: [
+      {
+        title: 'A pivotal stage',
+        text: 'High school years are critical to teen development. Students make important academic decisions while considering their future education and careers.',
+      },
+      {
+        title: 'Learning beyond school',
+        text: 'Structured support outside school hours can reinforce academic performance, effective study habits, higher-education exploration and practical life skills.',
+      },
+      {
+        title: 'Positive relationships',
+        text: 'Young people thrive with positive role models, dedicated mentors and supportive peers: spaces where they can ask questions, collaborate, build confidence and realize their potential.',
+      },
     ],
     facts: {
-      starts: 'Early January 2027',
+      starts: '',
       duration: '',
-      schedule: '',
-      location: '',
+      schedule: 'Mon, Wed, Fri & Sat, 4–8 PM',
+      location: '21 Saco Street, Westbrook, ME 04092',
       cost: '',
       spots: '',
       deadline: '',
-      audience: 'Recent high school graduates',
+      audience: 'High school students, Grades 9–12',
     },
     whatYouGet: [
-      'A dedicated mentor matched to your interests and goals',
-      'Group workshops on career planning, college and training applications, and workplace skills',
-      'Help building a résumé and preparing for interviews',
-      'A personal plan for your next 12 months',
-      'Connections to employers, training providers and the wider D.I.S. network',
+      'A safe and supportive learning environment: a welcoming, structured setting for learning',
+      'Peer learning and study groups for collaborative study and shared problem-solving',
+      'Academic mentoring and coaching to strengthen learning and academic progress',
+      'College admission preparation and orientation to explore and prepare for higher education',
+      'Financial literacy education: foundational knowledge for informed financial decisions',
+      'Life skills coaching: practical skills for everyday life and independence',
     ],
     whoFor: [
-      'Recent high school graduates in Maine',
-      'Graduates unsure whether college, training or work is the right next step',
-      'First-generation, immigrant and newcomer students looking for guidance',
+      'High school students in Grades 9, 10, 11 and 12',
+      'Students who want to strengthen their grades and study habits',
+      'Students starting to think about college, careers and life after high school',
+    ],
+    timetable: [
+      { day: 'Monday', time: '4:00 PM – 8:00 PM' },
+      { day: 'Wednesday', time: '4:00 PM – 8:00 PM' },
+      { day: 'Friday', time: '4:00 PM – 8:00 PM' },
+      { day: 'Saturday', time: '4:00 PM – 8:00 PM' },
+    ],
+    timetableTotal: 'Total weekly commitment: 4 days, 16 hours',
+    outcomes: [
+      'Academic mastery',
+      'Study discipline',
+      'Mentorship & community',
+      'Higher education readiness',
+      'Financial capability',
+      'Core life competence',
+      'Personal agency & belonging',
     ],
     howItWorks: [
       { title: 'Register', text: 'Fill in the short form below. It takes about two minutes.' },
-      { title: 'Intro conversation', text: 'We contact you to learn about your goals and answer any questions.' },
-      { title: 'Get matched', text: 'We pair you with a mentor whose experience fits what you want to do.' },
-      { title: 'Start in January', text: 'Meet your mentor, join the workshops and start working on your plan.' },
+      { title: 'We get in touch', text: 'We contact you and your parent or guardian to confirm your place and share the start date.' },
+      { title: 'Join the sessions', text: 'Come to 21 Saco Street in Westbrook on Mondays, Wednesdays, Fridays and Saturdays, 4–8 PM.' },
     ],
     faq: [
       {
-        q: 'I graduated a while ago. Can I still join?',
-        a: 'Register anyway and tell us when you graduated. We’ll let you know if the program is a good fit or suggest another way we can help.',
+        q: 'Who can join?',
+        a: 'High school students in Grades 9 to 12.',
       },
       {
-        q: 'I’m under 18. Can I register?',
+        q: 'When and where does the program meet?',
+        a: 'Mondays, Wednesdays, Fridays and Saturdays from 4:00 to 8:00 PM, at 21 Saco Street, Westbrook, ME 04092.',
+      },
+      {
+        q: 'I’m under 18. Can I register myself?',
         a: 'Yes. We’ll ask for a parent or guardian’s contact details so we can keep them informed.',
       },
       {
         q: 'What happens after I register?',
-        a: 'Our team will contact you by email or phone to confirm your place and share the full schedule.',
+        a: 'Our team will contact you by email or phone to confirm your place and share the full details.',
       },
     ],
     questions: [
       { name: 'school', label: 'High school', type: 'text', required: true },
       {
-        name: 'graduation_year',
-        label: 'Graduation year',
+        name: 'grade',
+        label: 'Grade',
         type: 'select',
-        options: ['2026', '2025', '2024', 'Earlier', 'Graduating in 2027'],
+        options: ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
         required: true,
       },
       {
-        name: 'next_step',
-        label: 'What are you thinking about next?',
+        name: 'focus',
+        label: 'What would you most like help with?',
         type: 'select',
-        options: ['College or university', 'Career or technical training', 'Starting work', 'Starting a business', 'Not sure yet'],
-        required: true,
+        options: [
+          'Schoolwork and study habits',
+          'Preparing for college',
+          'Managing money',
+          'Life skills',
+          'A bit of everything',
+        ],
       },
       {
         name: 'goals',
-        label: 'What would you like to get out of the program?',
+        label: 'Anything else you’d like us to know?',
         type: 'textarea',
-        hint: 'Optional, but it helps us find the right mentor.',
+        hint: 'Optional: your goals, subjects you find hard, or questions for us.',
       },
     ],
     askGuardianIfMinor: true,
@@ -141,5 +192,3 @@ export const statusLabel: Record<ProgramStatus, string> = {
 
 export const activePrograms = programs.filter((p) => p.status !== 'closed');
 export const pastPrograms = programs.filter((p) => p.status === 'closed');
-
-export const tbc = (v: string) => v.trim() || 'To be confirmed';
