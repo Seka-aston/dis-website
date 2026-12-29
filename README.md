@@ -47,20 +47,48 @@ Astro resizes the photos and converts them to WebP on build. `npm run placeholde
 - **Add a program:** copy an entry, give it a new `slug`, and fill in what you know. Facts left empty (`''`) are not shown on the site, so leave them empty until they're provided and never guess a date or price.
 - **Status:** `open` (taking registrations), `upcoming` (announced, registration not open), `running` (in progress) or `closed` (moves to "Past programs" and off the home page).
 - **Form questions:** name, email and phone are always asked; add program-specific ones in `questions`. With `askGuardianIfMinor: true`, participants who pick "17 or younger" must give a parent or guardian's contact details.
-- **Where registrations go:** to the Formspree form in `PUBLIC_REGISTRATION_ENDPOINT` if set, otherwise to the contact form's (`PUBLIC_FORM_ENDPOINT`), otherwise the visitor's email app opens (see Contact form). After a successful send, visitors land on `/programs/registered/`.
+- **Where registrations go:** see [Form submissions → Google Sheets](#form-submissions--google-sheets). After a successful send, visitors land on `/programs/registered/`.
 
 ## Partner with Us
 
 - **Page:** `/partner/` (linked in the menu, the footer and the teal band on the home page). The "Ways to partner" cards come from `partnershipTypes` in `src/data/site.ts`; the form's service-area checkboxes come from `services`, so they stay in step with the Services section.
 - **Form:** `src/components/PartnerForm.astro`. Ticked boxes arrive as one comma-separated line per question.
-- **Where requests go:** to the Formspree form in `PUBLIC_PARTNER_ENDPOINT` if set, otherwise to `PUBLIC_FORM_ENDPOINT`, otherwise the visitor's email app opens. After a successful send, visitors land on `/partner/thank-you/`.
+- **Where requests go:** see [Form submissions → Google Sheets](#form-submissions--google-sheets). After a successful send, visitors land on `/partner/thank-you/`.
 
 ## Contact form
 
-The form (name, email, organization, service of interest, message) has two modes:
+The form asks for name, email, organization, service of interest and a message. After a successful send, visitors land on `/thanks/`.
 
-- **With a form service (recommended):** create a free form at https://formspree.io, then set the environment variable `PUBLIC_FORM_ENDPOINT` to its URL (e.g. `https://formspree.io/f/abcdwxyz`) in Vercel → Project → Settings → Environment Variables, and redeploy. Submissions are emailed to whoever owns the Formspree form, and visitors land on `/thanks/`.
-- **Without it (current default):** pressing "Send message" opens the visitor's email app with the message filled in, addressed to the company email.
+## Form submissions → Google Sheets
+
+All three forms (contact, program registration, Partner with Us) send their submissions to one Google Sheet, through a small script that lives in the sheet ([google-sheets/Code.gs](google-sheets/Code.gs)). Each form gets its own tab, and each submission is one row:
+
+| Form | Tab |
+| --- | --- |
+| Contact | Contact messages |
+| Program registration (all programs) | Program registrations, with a Program column |
+| Partner with Us | Partnership requests |
+
+Tabs and column headings are created automatically on the first submission. When a new program adds a question, a new column appears at the end. The script also emails a copy of each submission to the Google account that set it up; reply to that email to answer the visitor. To send copies elsewhere, or turn them off, change `NOTIFY_EMAIL` at the top of the script.
+
+**One-time setup** (about 10 minutes, in the Google account that should own the data):
+
+1. Create a new Google Sheet, for example "D.I.S. website submissions".
+2. In the sheet, open **Extensions → Apps Script**. Delete what's in the editor, paste the whole of `google-sheets/Code.gs`, and save.
+3. Click **Deploy → New deployment**. Choose the type **Web app**, set **Execute as: Me** and **Who has access: Anyone**, then click **Deploy**.
+4. Google asks you to authorize the script. Allow it: it needs the sheet (to add rows) and Gmail sending (for the copies). If you see "Google hasn't verified this app", click **Advanced → Go to … (unsafe)**. It's your own script.
+5. Copy the **Web app URL** (it ends in `/exec`). Opening it in a browser should show "D.I.S. form collector is running."
+6. In Vercel → Project → Settings → Environment Variables, add `PUBLIC_SHEETS_ENDPOINT` with that URL for Production (and Preview if you want test sites to save too).
+7. Redeploy: Vercel → Deployments → the latest one → **Redeploy**, or push any commit.
+8. Send a test from each form on the live site and check the rows appear.
+
+**Changing the script later:** paste the new code, then **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same URL, so nothing changes on Vercel. A **New deployment** would create a new URL.
+
+**Good to know**
+
+- The sheet holds personal details, including those of students under 18 and their parents. Share it only with the people who handle registrations.
+- Rows are never changed by the website after they're added. You can sort, filter, colour or add your own columns at the end. Don't rename the tabs or the headings in row 1, or new submissions will start new ones.
+- If `PUBLIC_SHEETS_ENDPOINT` isn't set, the forms fall back to Formspree (`PUBLIC_REGISTRATION_ENDPOINT`, `PUBLIC_PARTNER_ENDPOINT`, `PUBLIC_FORM_ENDPOINT`) if those are set, and otherwise open the visitor's email app with the details filled in.
 
 ## Deploying (Vercel)
 
@@ -71,7 +99,7 @@ The Vercel project is connected to https://github.com/Seka-aston/dis-website. Ev
 ## Before launch
 
 - When the domain is live, add it in Vercel and set `SITE_URL` (e.g. `https://www.example.com`) so canonical and Open Graph URLs use it.
-- Set `PUBLIC_FORM_ENDPOINT` (see Contact form).
+- Connect the forms to Google Sheets and set `PUBLIC_SHEETS_ENDPOINT` (see Form submissions → Google Sheets).
 - Add the phone number and opening hours to the structured data in `src/layouts/Base.astro` once known.
 - Switch to the company emails: once the @disonestop.com mailboxes receive mail, set `useCompanyEmails = true` at the top of `src/data/site.ts` and redeploy. The addresses themselves are in `emails` just below it. Until then the site shows the founders' Gmail addresses.
 

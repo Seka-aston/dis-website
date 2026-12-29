@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { program: p } = Astro.props as { program: Program };
 const open = p.status === 'open';
 
-const facts: { icon: IconName; label: string; value: string }[] = [
+const allFacts: { icon: IconName; label: string; value: string }[] = [
   { icon: 'calendar', label: 'Starts', value: p.facts.starts },
   { icon: 'clock', label: 'Duration', value: p.facts.duration },
   { icon: 'calendar', label: 'Schedule', value: p.facts.schedule },
@@ -24,7 +24,8 @@ const facts: { icon: IconName; label: string; value: string }[] = [
   { icon: 'people', label: 'Spots', value: p.facts.spots },
   { icon: 'clock', label: 'Register by', value: p.facts.deadline },
   { icon: 'userCheck', label: 'Who it’s for', value: p.facts.audience },
-].filter((f) => f.value.trim()); // facts not provided yet are left out
+];
+const facts = allFacts.filter((f) => f.value.trim()); // facts not provided yet are left out
 
 const question = `mailto:${company.email}?subject=${encodeURIComponent(`Question about: ${p.title}`)}`;
 ---

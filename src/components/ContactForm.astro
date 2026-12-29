@@ -1,12 +1,15 @@
 ---
 // Contact form (HANDOFF §5).
-// With PUBLIC_FORM_ENDPOINT set (e.g. a Formspree URL, https://formspree.io/f/xxxx), submissions are sent there
-// and the visitor lands on /thanks/. Without it, submitting opens the visitor's email app with the message
+// With PUBLIC_SHEETS_ENDPOINT set (the Google Sheets script, see google-sheets/Code.gs) or PUBLIC_FORM_ENDPOINT
+// (e.g. a Formspree URL), submissions are sent there and the visitor lands on /thanks/. Without it, submitting opens the visitor's email app with the message
 // pre-filled to the company address, so the form always works.
 import Icon from './Icon.astro';
 import { company, services } from '../data/site';
 
-const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) || undefined;
+const endpoint =
+  (import.meta.env.PUBLIC_SHEETS_ENDPOINT as string | undefined) ||
+  (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ||
+  undefined;
 
 const field =
   'w-full min-h-12 rounded-2xl border border-border bg-page px-4 py-3 text-base text-navy-800 placeholder:text-ink-subtle transition focus:border-teal-700 focus:bg-white focus:outline-none focus:ring-3 focus:ring-teal-500/30';
@@ -23,6 +26,7 @@ const label = 'text-sm font-semibold text-navy-800';
   data-email={company.email}
   class="grid gap-5 rounded-card bg-surface p-6 text-navy-800 sm:grid-cols-2 sm:p-10"
 >
+  <input type="hidden" name="form" value="Contact" />
   <p class="hidden">
     <label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
   </p>
@@ -64,6 +68,8 @@ const label = 'text-sm font-semibold text-navy-800';
 </form>
 
 <script>
+  import { fieldLabels, send, toParams } from '../scripts/forms';
+
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const status = form.querySelector('[data-status]') as HTMLElement;
   const btnLabel = form.querySelector('[data-btn-label]') as HTMLElement;
@@ -94,8 +100,9 @@ const label = 'text-sm font-semibold text-navy-800';
     btnLabel.textContent = 'Sending…';
     status.textContent = '';
     try {
-      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      data.set('_subject', `Website enquiry: ${get('name')}${get('service') ? ` – ${get('service')}` : ''}`);
+      await send(endpoint, toParams(data, fieldLabels(form)));
       location.href = '/thanks/';
     } catch {
       status.textContent = `Sorry, that didn’t go through. Please try again or email us at ${email}.`;
