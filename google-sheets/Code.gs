@@ -44,9 +44,20 @@ function doPost(e) {
   const kind = String(p.form || 'Other');
   const tabName = TABS[kind] || kind;
 
-  // Field name → column heading, in the order the website sent them.
+  // The order of the questions on the form. Apps Script receives fields in no particular order,
+  // so the website sends it in "_order"; fields missing from it go last.
+  let order = [];
+  try {
+    order = JSON.parse(p._order || '[]');
+  } catch (err) {
+    order = [];
+  }
+  const rank = (k) => (order.indexOf(k) === -1 ? order.length : order.indexOf(k));
+
+  // Field name → column heading, in the form's order.
   const entries = Object.keys(p)
     .filter((k) => k !== 'form' && k.charAt(0) !== '_')
+    .sort((a, b) => rank(a) - rank(b))
     .map((k) => ({ heading: String(labels[k] || humanize_(k)).trim(), value: String(p[k]).trim() }));
 
   const lock = LockService.getScriptLock();

@@ -15,6 +15,8 @@ export function toParams(data: FormData, labels: Record<string, string>): URLSea
   const params = new URLSearchParams();
   for (const key of new Set(data.keys())) params.set(key, data.getAll(key).map(String).join(', '));
   params.set('_labels', JSON.stringify(labels));
+  // Field order as on the form: the Google script receives fields unordered and uses this for its columns.
+  params.set('_order', JSON.stringify([...new Set(data.keys())]));
   return params;
 }
 
