@@ -1,12 +1,13 @@
 ---
-// "Partner with Us" form. Sent like the other forms:
-// with PUBLIC_PARTNER_ENDPOINT set (its own Formspree form), or else PUBLIC_FORM_ENDPOINT (the contact form's),
+// "Partner with Us" form. Sent like the other forms: to PUBLIC_SHEETS_ENDPOINT (the Google Sheets script) if set,
+// else PUBLIC_PARTNER_ENDPOINT (its own Formspree form), else PUBLIC_FORM_ENDPOINT (the contact form's);
 // it posts there and the visitor lands on /partner/thank-you/;
 // without either, the visitor's email app opens with the details filled in, addressed to the company email.
 import Icon from './Icon.astro';
 import { company, services, partnershipTypes } from '../data/site';
 
 const endpoint =
+  (import.meta.env.PUBLIC_SHEETS_ENDPOINT as string | undefined) ||
   (import.meta.env.PUBLIC_PARTNER_ENDPOINT as string | undefined) ||
   (import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined) ||
   undefined;
@@ -136,6 +137,8 @@ const partnerKinds = [
 </form>
 
 <script>
+  import { fieldLabels, send, toParams } from '../scripts/forms';
+
   const form = document.getElementById('partner-form') as HTMLFormElement | null;
   if (form) {
     const status = form.querySelector('[data-status]') as HTMLElement;
@@ -172,16 +175,11 @@ const partnerKinds = [
       }
 
       // One line per question: ticked boxes are joined, so each arrives as a single readable value.
-      const fields = new FormData();
-      for (const key of new Set(data.keys())) fields.set(key, data.getAll(key).map(String).join(', '));
+      const labels = fieldLabels(form, { areas: 'Service areas', ways: 'Ways to partner', consent: 'Agreed to be contacted' });
+      const fields = toParams(data, labels);
 
       if (!endpoint) {
-        const labels: Record<string, string> = { areas: 'Service areas', ways: 'Ways to partner', consent: 'Agreed to be contacted' };
-        form.querySelectorAll('label[for]').forEach((l) => {
-          const input = document.getElementById(l.getAttribute('for')!) as HTMLInputElement | null;
-          if (input?.name) labels[input.name] = l.textContent!.replace('(optional)', '').trim();
-        });
-        const skip = new Set(['form', '_subject', '_gotcha']);
+        const skip = new Set(['form', '_subject', '_gotcha', '_labels']);
         const lines = [...fields.entries()]
           .filter(([k, v]) => !skip.has(k) && String(v).trim())
           .map(([k, v]) => `${labels[k] ?? k}: ${String(v).trim()}`);
@@ -196,8 +194,7 @@ const partnerKinds = [
       btnLabel.textContent = 'Sending…';
       status.textContent = '';
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: fields, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
+        await send(endpoint, fields);
         location.href = '/partner/thank-you/';
       } catch {
         status.textContent = `Sorry, that didn’t go through. Please try again or email us at ${email}.`;
