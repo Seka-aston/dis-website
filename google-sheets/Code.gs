@@ -95,6 +95,8 @@ function sheet_(name) {
     sheet.setFrozenRows(1);
     sheet.getRange('1:1').setFontWeight('bold');
     sheet.getRange('A:A').setNumberFormat('yyyy-mm-dd hh:mm');
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).setWrap(true); // long answers wrap instead of overflowing
+    sheet.setColumnWidth(1, 140); // room for "yyyy-mm-dd hh:mm" (dates don't wrap)
   }
   return sheet;
 }
@@ -106,6 +108,13 @@ function headings_(sheet, wanted) {
   if (!current[0]) current[0] = TIMESTAMP;
   const missing = wanted.filter((h, i) => h && current.indexOf(h) === -1 && wanted.indexOf(h) === i);
   if (missing.length) {
+    // A new tab has 26 columns; add more when a form has more questions than that, wrapped like the rest.
+    const needed = current.length + missing.length;
+    const max = sheet.getMaxColumns();
+    if (needed > max) {
+      sheet.insertColumnsAfter(max, needed - max);
+      sheet.getRange(1, max + 1, sheet.getMaxRows(), needed - max).setWrap(true);
+    }
     sheet.getRange(1, current.length + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
   }
   return current.concat(missing);
