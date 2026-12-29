@@ -94,14 +94,13 @@ Tabs and column headings are created automatically on the first submission. When
 
 The site is a static Astro build; Vercel detects it with no extra configuration.
 
-The Vercel project is connected to https://github.com/Seka-aston/dis-website. Every push to `main` deploys to production automatically; pushes to other branches and pull requests get their own preview URLs. There's no need to run `vercel` by hand. The public URL used for SEO tags comes from `SITE_URL` if set, otherwise from Vercel's production URL.
+The Vercel project is connected to https://github.com/Seka-aston/dis-website. Every push to `main` deploys to production automatically; pushes to other branches and pull requests get their own preview URLs. There's no need to run `vercel` by hand. The site lives at **https://www.thedishub.com**; `thedishub.com` redirects there. The domain is registered at Namecheap with its nameservers pointing to Vercel, so its DNS records are managed in Vercel (Team → Domains → thedishub.com), and that's where email (MX) records go too. `SITE_URL` is set to `https://www.thedishub.com` in Vercel; it's the address used in canonical and Open Graph tags.
 
 ## Before launch
 
-- When the domain is live, add it in Vercel and set `SITE_URL` (e.g. `https://www.example.com`) so canonical and Open Graph URLs use it.
 - Connect the forms to Google Sheets and set `PUBLIC_SHEETS_ENDPOINT` (see Form submissions → Google Sheets).
 - Add the phone number and opening hours to the structured data in `src/layouts/Base.astro` once known.
-- Switch to the company emails: once the @disonestop.com mailboxes receive mail, set `useCompanyEmails = true` at the top of `src/data/site.ts` and redeploy. The addresses themselves are in `emails` just below it. Until then the site shows the founders' Gmail addresses.
+- Switch to the company emails: once the @thedishub.com mailboxes receive mail, set `useCompanyEmails = true` at the top of `src/data/site.ts` and redeploy. The addresses themselves are in `emails` just below it. Until then the site shows the founders' Gmail addresses.
 
 ## Notes on the build compared with the design
 

@@ -2,16 +2,16 @@
 import type { IconName } from '../components/Icon.astro';
 
 // ─── Email switch ────────────────────────────────────────────────────────────
-// The company domain is disonestop.com. Keep this `false` until the mailboxes below
+// The company domain is thedishub.com. Keep this `false` until the mailboxes below
 // actually receive mail; then set it to `true` and rebuild. Every email on the site
 // (Email us button, contact form, leadership cards and bios, search-engine data)
 // switches together.
 export const useCompanyEmails = false;
 
 export const emails = {
-  general: { company: 'info@disonestop.com', personal: 'amunyaneza@gmail.com' },
-  munyaneza: { company: 'apollinaire@disonestop.com', personal: 'amunyaneza@gmail.com' },
-  kabagambe: { company: 'edmond@disonestop.com', personal: 'edmond.kabagambe@gmail.com' },
+  general: { company: 'info@thedishub.com', personal: 'amunyaneza@gmail.com' },
+  munyaneza: { company: 'apollinaire@thedishub.com', personal: 'amunyaneza@gmail.com' },
+  kabagambe: { company: 'edmond@thedishub.com', personal: 'edmond.kabagambe@gmail.com' },
 } as const;
 
 const email = (who: keyof typeof emails) => (useCompanyEmails ? emails[who].company : emails[who].personal);
