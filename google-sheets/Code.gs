@@ -26,6 +26,13 @@ const TABS = {
   'Partnership inquiry': 'Partnership requests',
 };
 
+// How each form is named in the notification email ("New program registration from …").
+const NOTICE_NAMES = {
+  'Contact': 'contact message',
+  'Program registration': 'program registration',
+  'Partnership inquiry': 'partnership request',
+};
+
 const TIMESTAMP = 'Submitted at';
 
 function doPost(e) {
@@ -62,8 +69,9 @@ function doPost(e) {
 
   const lock = LockService.getScriptLock();
   lock.waitLock(30000); // two people submitting at once must not overwrite each other's rows
+  let sheet;
   try {
-    const sheet = sheet_(tabName);
+    sheet = sheet_(tabName);
     const headings = headings_(sheet, entries.map((x) => x.heading));
     const row = headings.map((h) => {
       if (h === TIMESTAMP) return new Date();
@@ -75,7 +83,7 @@ function doPost(e) {
     lock.releaseLock();
   }
 
-  notify_(kind, p, entries);
+  notify_(kind, p, entries, sheet);
   return json_({ ok: true });
 }
 
@@ -131,21 +139,55 @@ function safe_(value) {
   return /^[=+\-@]/.test(value) ? "'" + value : value;
 }
 
-function notify_(kind, p, entries) {
+/**
+ * Emails a notice for each new submission: a headline saying what came in, a button to its tab
+ * in the Sheet, and all the answers. Replying to the email answers the visitor.
+ */
+function notify_(kind, p, entries, sheet) {
   const to = NOTIFY_EMAIL.trim() || Session.getEffectiveUser().getEmail();
   if (!to || to.toLowerCase() === 'none') return;
-  const body = entries
-    .filter((x) => x.value)
-    .map((x) => x.heading + ': ' + x.value)
-    .join('\n');
-  const link = SpreadsheetApp.getActiveSpreadsheet().getUrl();
-  const options = { to: to, subject: String(p._subject || 'Website: ' + kind), body: body + '\n\nAll submissions: ' + link };
+
+  const what = NOTICE_NAMES[kind] || 'website submission';
+  const who = String(p.name || '').trim();
+  const extra = String(p.program || p.service || p.organization || '').trim();
+  const subject = 'New ' + what + (who ? ' from ' + who : '') + (extra ? ' – ' + extra : '');
+  const link = SpreadsheetApp.getActiveSpreadsheet().getUrl() + '#gid=' + sheet.getSheetId();
+  const tab = sheet.getName();
+  const filled = entries.filter((x) => x.value);
+
+  const text =
+    'You have a new ' + what + ' from the website.\n' +
+    'Check the sheet for the full record (tab "' + tab + '"):\n' + link + '\n\n' +
+    filled.map((x) => x.heading + ': ' + x.value).join('\n');
+
+  const rows = filled
+    .map((x) =>
+      '<tr><td style="padding:6px 16px 6px 0;color:#5d6f8c;vertical-align:top;white-space:nowrap">' + esc_(x.heading) +
+      '</td><td style="padding:6px 0;color:#0a2a5e;white-space:pre-wrap">' + esc_(x.value) + '</td></tr>')
+    .join('');
+  const html =
+    '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#0a2a5e;max-width:620px">' +
+    '<h2 style="margin:0 0 8px;font-size:20px">New ' + esc_(what) + (who ? ' from ' + esc_(who) : '') + '</h2>' +
+    '<p style="margin:0 0 16px">Someone filled in a form on the website. Check the sheet for the full record ' +
+    '(tab “' + esc_(tab) + '”).</p>' +
+    '<p style="margin:0 0 24px"><a href="' + link + '" style="display:inline-block;background:#0a2a5e;color:#fff;' +
+    'text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">Open the sheet</a></p>' +
+    '<table style="border-collapse:collapse;border-top:1px solid #e1e8f0;padding-top:8px">' + rows + '</table>' +
+    '<p style="margin:24px 0 0;font-size:13px;color:#5d6f8c">Reply to this email to answer ' +
+    (p.email ? esc_(String(p.email)) : 'the sender') + ' directly.</p></div>';
+
+  const options = { to: to, subject: subject, body: text, htmlBody: html, name: 'D.I.S. website' };
   if (p.email) options.replyTo = String(p.email);
   try {
     MailApp.sendEmail(options);
   } catch (err) {
     console.error('Email not sent: ' + err); // the row is already saved, so the submission isn't lost
   }
+}
+
+/** Makes visitor text safe to put in the HTML email. */
+function esc_(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function json_(obj) {

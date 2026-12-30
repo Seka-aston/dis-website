@@ -69,7 +69,7 @@ All three forms (contact, program registration, Partner with Us) send their subm
 | Program registration (all programs) | Program registrations, with a Program column |
 | Partner with Us | Partnership requests |
 
-Tabs and column headings are created automatically on the first submission. When a new program adds a question, a new column appears at the end. The script also emails a copy of each submission to the Google account that set it up; reply to that email to answer the visitor. To send copies elsewhere, or turn them off, change `NOTIFY_EMAIL` at the top of the script.
+Tabs and column headings are created automatically on the first submission. When a new program adds a question, a new column appears at the end. The script also emails a notification for each submission to the Google account that set it up. The subject says what came in (e.g. "New program registration from Jane Doe – Champions of Tomorrow"), and the email has an **Open the sheet** button that goes straight to that form's tab, followed by all the answers. Reply to the email to answer the visitor. To send copies elsewhere, or turn them off, change `NOTIFY_EMAIL` at the top of the script.
 
 **One-time setup** (about 10 minutes, in the Google account that should own the data):
 
