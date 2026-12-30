@@ -130,7 +130,7 @@ export const programs: Program[] = [
     ],
     howItWorks: [
       { title: 'Register', text: 'Fill in the short form below. It takes about two minutes.' },
-      { title: 'We get in touch', text: 'We contact you and your parent or guardian to confirm your place and share the start date.' },
+      { title: 'We get in touch', text: 'We contact you (and your parent or guardian, if you’re under 18) to confirm your place and share the start date.' },
       { title: 'Join the sessions', text: 'Come to 21 Saco Street in Westbrook on Mondays, Wednesdays, Fridays and Saturdays, 4–8 PM.' },
     ],
     faq: [

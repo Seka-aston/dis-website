@@ -32,7 +32,7 @@ const titles = Object.fromEntries(programs.map((p) => [p.slug, p.title]));
     const slug = new URLSearchParams(location.search).get('program');
     const line = document.querySelector('[data-program-line]');
     if (slug && titles[slug] && line) {
-      line.textContent = `We’ve received your registration for the ${titles[slug]}. Our team will contact you to confirm your place and share the full details.`;
+      line.textContent = `We’ve received your registration for ${titles[slug]}. Our team will contact you to confirm your place and share the full details.`;
       line.hidden = false;
     }
   </script>
